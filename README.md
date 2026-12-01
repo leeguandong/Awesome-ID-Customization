@@ -104,6 +104,8 @@ Awesome-ID-Customization
 | **RefCompose** | 2026 | FLUX.2-dev / MM-DiT | Fixed reference canvas + dual LoRA streams | 多参考布局与外观分离，固定条件长度 | [arXiv](https://arxiv.org/abs/2609.32389) |
 | **V-Engram** | 2026 | SD3.5 / MM-DiT | Trigger-indexed external memory | 少样本主体记忆 + 多概念按需组合 | [arXiv](https://arxiv.org/abs/2609.37198) |
 | **MorphSIG** | 2026 | Flux / DiT | Decoupled anchoring + pseudo-flow feature transport | 无训练主体驱动生成，兼顾姿态多样性与主体保真 | [GitHub](https://github.com/LukasYan30/MorphSIG) |
+| **FrameForge** | 2026 | HunyuanVideo 1.5 / MM-DiT | Temporal expert routing + latent temporal reasoning | 视频先验驱动的主体图像生成与编辑 | [GitHub](https://github.com/Lyne1/FrameForge) |
+| **WaveletLoRA** | 2026 | Z-Image / DiT | Wavelet-specific LoRAs + dense MoE aggregation | 单图主体/风格解耦与重组 | [GitHub](https://github.com/PinkYearwww/WaveletLoRA) |
 | **PortraitBooth** | 2023 | UNet | Fast portrait personalization | 单人肖像定制 | [Project](https://portraitbooth.github.io/) |
 | **DreamIdentity** | 2023 | UNet | Face-identity preserved generation | 单人 ID，编辑性增强 | [arXiv](https://arxiv.org/abs/2307.00300) |
 | **ConsistentID** | 2024 | UNet | Multimodal fine-grained ID preserving | 单人肖像生成 | [GitHub](https://github.com/JackAILab/ConsistentID) |
@@ -134,6 +136,7 @@ Awesome-ID-Customization
 | **LCP-Diffusion** | 2025 | UNet | Dynamic-static visual refining + dual layout control | 多主体布局可控 + 免调参 | [arXiv](https://arxiv.org/abs/2505.20909) |
 | **IMA** | 2026 | SD 1.5 + IP-Adapter / UNet | In-loop adaptation + coupled latent-noise guidance | 推理中逐步适配主体，兼顾文本对齐 | [arXiv](https://arxiv.org/abs/2608.09244) |
 | **Dual-FDM** | 2026 | SDXL + IP-Adapter / UNet | Frequency-aware dual-reference disentanglement | 主体与风格双参考组合 | [GitHub](https://github.com/htyjers/Dual-FDM) |
+| **Identity Memory + Reranking** | 2026 | SDXL / UNet | Character LoRA + persistent memory + Best-of-K selection | 多帧卡通故事中的角色一致性 | [GitHub](https://github.com/MerryWex/character-consistency-visual-storytelling) |
 | **DreamVAR** | 2026 | Visual Autoregressive | Subject pre-filling + GRPO | 自回归主体一致生成 | [arXiv](https://arxiv.org/abs/2601.22507) |
 | **WithEveryone** | 2026 | HunyuanImage 3.5-preview / Unified MoT | Identity tokens + layout reasoning + grounded ID loss | 5–10 人身份、人数与布局绑定 | [GitHub](https://github.com/doby-xu/WithEveryone) |
 | **Vera** | 2026 | Wan2.2 / Video DiT | Identity-aligned data + reference-preserving attention | 单/多人 S2V，防属性互换 | [arXiv](https://arxiv.org/abs/2607.20247) |
@@ -152,6 +155,7 @@ Awesome-ID-Customization
 | **Chronos** | 2026 | Video DiT | Sequential temporal anchoring | 多主体身份保持 + 时间控制 | [arXiv](https://arxiv.org/abs/2611.05893) |
 | **One Image Is Enough** | 2026 | Pose-driven Video Diffusion | Test-time self-generated supervision | 单图测试时个性化 + 姿态驱动视频 | [GitHub](https://github.com/SadmanPinon/one-image-is-enough) |
 | **TokenStream** | 2026 | Video DiT | Token-wise LoRA + guided attention | 多主体视频个性化 + 独立适配器组合 | [arXiv](https://arxiv.org/abs/2611.16897) |
+| **MultiBinder** | 2026 | Wan2.1-T2V-1.3B / Video DiT | Entity-reference binding + narrative-aware arrangement | 多主体视频身份绑定与防属性泄漏 | [arXiv](https://arxiv.org/abs/2611.26164) |
 
 > 备注：年份按论文或项目公开时间粗略标注，详细信息以下方条目与原论文/仓库为准。
 
@@ -548,6 +552,26 @@ Awesome-ID-Customization
 
   ![MorphSIG 架构图](pic/morphsig.png)
 
+* **FrameForge: Harnessing Priors of Video Foundation Models for Unified Image Generation**
+
+  * 地址：https://github.com/Lyne1/FrameForge ![](https://img.shields.io/github/stars/Lyne1/FrameForge.svg)
+  * 论文（2026-10-27）：https://arxiv.org/abs/2610.36545
+  * 简介：基于 HunyuanVideo 1.5，将参考图与目标图建模为具有虚拟时间关系的条件帧和目标帧；以时序 RoPE 专家路由选择条件间隔，并通过中间推理潜变量学习条件到目标的变换，统一支持主体驱动图像生成、Canny 条件生成与指令编辑。
+  * 发布状态（2026-12-01 核验）：推理代码已公开，仓库提供 LoRA 权重下载链接；公开示例使用 512×512 图像与 50 步采样，尚未进行本地推理验证。
+  * 架构图（[原论文 Figure 2](https://arxiv.org/html/2610.36545v1#S3.F2)）：
+
+  ![FrameForge 架构图](pic/frameforge.png)
+
+* **WaveletLoRA: Frequency-Aware Content-Style Decomposition for Personalized Image Generation**
+
+  * 地址：https://github.com/PinkYearwww/WaveletLoRA ![](https://img.shields.io/github/stars/PinkYearwww/WaveletLoRA.svg)
+  * 论文（2026-11-11）：https://arxiv.org/abs/2611.15617
+  * 简介：冻结 Z-Image 基座，从单张参考图训练七个小波子带对应的 LoRA 分支；低频分支学习风格，高频分支经稠密 MoE 聚合保留主体结构与细节，结合频域约束和风格统计对齐实现主体/风格的独立迁移与重组。
+  * 发布状态（2026-12-01 核验）：官方仓库目前仅有 README 和示意图，文档中的训练/推理命令尚无对应源码，WaveBench 数据也未包含在仓库中。
+  * 架构图（[原论文 Figure 2](https://arxiv.org/html/2611.15617v1#S2.F2)）：
+
+  ![WaveletLoRA 架构图](pic/waveletlora.png)
+
 
 <a id="13-unet模型"></a>
 
@@ -767,6 +791,16 @@ Awesome-ID-Customization
 
   ![Dual-FDM 架构图](pic/dual-fdm.png)
 
+* **Identity Memory + Reranking — Improving Character Identity Consistency in Diffusion-Based Visual Story Generation through Identity Memory and Automatic Reranking**
+
+  * 地址：https://github.com/MerryWex/character-consistency-visual-storytelling ![](https://img.shields.io/github/stars/MerryWex/character-consistency-visual-storytelling.svg)
+  * 论文（2026-11-24）：https://arxiv.org/abs/2611.32383
+  * 简介：以 SDXL、角色 LoRA、IP-Adapter 和 ControlNet 姿态条件生成多帧故事图，再结合持久身份记忆与 Best-of-K 候选重排缓解角色漂移；同时扩展 StoryDiffusion 的批量生成与评测流程，实验主要面向不同难度的卡通角色故事。
+  * 发布状态（2026-12-01 核验）：生成流程、评测源码和 benchmark 配置已公开；效果结论来自论文自建故事测评集，尚未进行本地复现。
+  * 架构图（[官方仓库流程图](https://github.com/MerryWex/character-consistency-visual-storytelling/blob/main/figures/proposed_pipeline.png)）：
+
+  ![Identity Memory + Reranking 架构图](pic/identity-memory-reranking.png)
+
 
 #### 1.4 <a id="other-models"></a>自回归与其他架构
 
@@ -927,6 +961,16 @@ Awesome-ID-Customization
 
   ![TokenStream 架构图](pic/tokenstream.png)
 
+* **MultiBinder: Preventing Multi-Subject Identity Leakage in Personalized Video Generation**
+
+  * 地址：https://arxiv.org/abs/2611.26164
+  * 论文日期：2026-11-19。
+  * 简介：基于 Wan2.1-T2V-1.3B，先用实体感知 Q-Former 将各主体参考图与对应文本实体绑定，再由冻结的 Qwen2.5-VL-3B 根据叙事提示安排主体动作与角色，通过专用条件通路注入视频 DiT，减少多主体身份混淆和属性泄漏；采用适配器预对齐及 DiT 联合训练。
+  * 发布状态（2026-12-01 核验）：论文已公开，本次未确认官方代码与权重的公开入口。
+  * 架构图（[原论文 Figure 2](https://arxiv.org/html/2611.26164v1#S2.F2)）：
+
+  ![MultiBinder 架构图](pic/multibinder.png)
+
 
 ###  2. <a name='评测'></a>测评
 
@@ -1006,6 +1050,20 @@ Awesome-ID-Customization
   * 地址：https://github.com/luping-liu/FreeMatching ![](https://img.shields.io/github/stars/luping-liu/FreeMatching.svg)
   * 论文（2026-10-08）：https://arxiv.org/abs/2610.12421
   * 简介：结合生成与语义特征估计图像编辑、参考生成前后的密集对应关系，并用于量化身份保持；本项目收录其与人类判断相关的身份评估用途。
+
+* **TF-VSM — A Threshold-Free Visual-Semantic Matching Metric for Evaluating Consistency in Subject-Driven Image Generation**
+
+  * 地址：https://github.com/bwshan/TF-VSM ![](https://img.shields.io/github/stars/bwshan/TF-VSM.svg)
+  * 论文（2026-11-15；v2 2026-11-17）：https://arxiv.org/abs/2611.19780
+  * 简介：以连续语义匹配置信度对局部视觉对应进行加权，替代硬阈值筛选，评估主体在不同姿态和环境下的细粒度一致性；结合双分支特征聚合网络重训练，可作为 CLIP/DINO 全局相似度之外的补充指标。
+  * 发布状态（2026-12-01 核验）：训练、评测和消融代码已公开，仓库给出独立的 checkpoint 选择集与保留测试集评估流程。
+
+* **AnchorEvaluation — Beyond Copy-Paste: How Well Do Subject-Driven Video Models Understand Their Subjects?**
+
+  * 地址：https://github.com/wz0919/AnchorEvaluation ![](https://img.shields.io/github/stars/wz0919/AnchorEvaluation.svg)
+  * 论文（2026-11-28）：https://arxiv.org/abs/2611.38456
+  * 简介：以新视角控制与退化视频恢复两种锚定任务，要求模型根据参考主体推断未直接展示的目标内容；比较普通参考与目标真值参考带来的收益，区分主体泛化能力和参考外观复制能力，仅需调整 flow-matching 视频模型的采样流程，无需重训练。
+  * 发布状态（2026-12-01 核验）：Phantom/VACE 推理与评测代码已公开，并提供数据链接及重建说明；公开退化恢复集为 DR91，因 9 条源视频失效，与论文使用的 100 条视频不同。
 
 
 ###  3. <a name='数据集'></a>数据集
