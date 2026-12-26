@@ -106,6 +106,9 @@ Awesome-ID-Customization
 | **MorphSIG** | 2026 | Flux / DiT | Decoupled anchoring + pseudo-flow feature transport | 无训练主体驱动生成，兼顾姿态多样性与主体保真 | [GitHub](https://github.com/LukasYan30/MorphSIG) |
 | **FrameForge** | 2026 | HunyuanVideo 1.5 / MM-DiT | Temporal expert routing + latent temporal reasoning | 视频先验驱动的主体图像生成与编辑 | [GitHub](https://github.com/Lyne1/FrameForge) |
 | **WaveletLoRA** | 2026 | Z-Image / DiT | Wavelet-specific LoRAs + dense MoE aggregation | 单图主体/风格解耦与重组 | [GitHub](https://github.com/PinkYearwww/WaveletLoRA) |
+| **Post-Hoc Subject Refinement** | 2026 | OminiControl / FLUX.1-dev | Domain-specific triplet supervision + LoRA | 生成后的主体细节纠正与背景保持 | [arXiv](https://arxiv.org/abs/2612.10368) |
+| **Minimax H3 Restyle** | 2026 | H3 FL2VA 33B / DiT | Temporal reference separation + Anti-CFG-Distillation | 视频先验驱动的主体组合与内容保持风格迁移 | [GitHub](https://github.com/witcherofresearch/minimax-h3-image-restyle) |
+| **PromptRoute** | 2026 | Qwen-Image-Edit-2511 / DiT | Prompt-based task routing | 多参考主体生成与风格迁移统一建模 | [GitHub](https://github.com/witcherofresearch/PromptRoute) |
 | **PortraitBooth** | 2023 | UNet | Fast portrait personalization | 单人肖像定制 | [Project](https://portraitbooth.github.io/) |
 | **DreamIdentity** | 2023 | UNet | Face-identity preserved generation | 单人 ID，编辑性增强 | [arXiv](https://arxiv.org/abs/2307.00300) |
 | **ConsistentID** | 2024 | UNet | Multimodal fine-grained ID preserving | 单人肖像生成 | [GitHub](https://github.com/JackAILab/ConsistentID) |
@@ -137,6 +140,7 @@ Awesome-ID-Customization
 | **IMA** | 2026 | SD 1.5 + IP-Adapter / UNet | In-loop adaptation + coupled latent-noise guidance | 推理中逐步适配主体，兼顾文本对齐 | [arXiv](https://arxiv.org/abs/2608.09244) |
 | **Dual-FDM** | 2026 | SDXL + IP-Adapter / UNet | Frequency-aware dual-reference disentanglement | 主体与风格双参考组合 | [GitHub](https://github.com/htyjers/Dual-FDM) |
 | **Identity Memory + Reranking** | 2026 | SDXL / UNet | Character LoRA + persistent memory + Best-of-K selection | 多帧卡通故事中的角色一致性 | [GitHub](https://github.com/MerryWex/character-consistency-visual-storytelling) |
+| **MSO-Diff** | 2026 | SD 1.5 / UNet | Training-free spatial attention routing + token binding | 多人物与配饰组合，减少身份混合和属性错绑 | [GitHub](https://github.com/MRifqiFz/MSO-Diff) |
 | **DreamVAR** | 2026 | Visual Autoregressive | Subject pre-filling + GRPO | 自回归主体一致生成 | [arXiv](https://arxiv.org/abs/2601.22507) |
 | **WithEveryone** | 2026 | HunyuanImage 3.5-preview / Unified MoT | Identity tokens + layout reasoning + grounded ID loss | 5–10 人身份、人数与布局绑定 | [GitHub](https://github.com/doby-xu/WithEveryone) |
 | **Vera** | 2026 | Wan2.2 / Video DiT | Identity-aligned data + reference-preserving attention | 单/多人 S2V，防属性互换 | [arXiv](https://arxiv.org/abs/2607.20247) |
@@ -156,6 +160,9 @@ Awesome-ID-Customization
 | **One Image Is Enough** | 2026 | Pose-driven Video Diffusion | Test-time self-generated supervision | 单图测试时个性化 + 姿态驱动视频 | [GitHub](https://github.com/SadmanPinon/one-image-is-enough) |
 | **TokenStream** | 2026 | Video DiT | Token-wise LoRA + guided attention | 多主体视频个性化 + 独立适配器组合 | [arXiv](https://arxiv.org/abs/2611.16897) |
 | **MultiBinder** | 2026 | Wan2.1-T2V-1.3B / Video DiT | Entity-reference binding + narrative-aware arrangement | 多主体视频身份绑定与防属性泄漏 | [arXiv](https://arxiv.org/abs/2611.26164) |
+| **MoTIF** | 2026 | Video DiT | Factorized identity/trajectory/motion controls + regional attention | 多主体身份、轨迹与动作独立控制 | [Project](https://motif-video.github.io/) |
+| **MotionID** | 2026 | Wan2.2 + LTX-2.3 / Modular pipeline | Training-free motion-aware identity anchoring | 按运动结构规划身份关键帧与视频重建 | [arXiv](https://arxiv.org/abs/2612.12409) |
+| **CineRef** | 2026 | LTX-2.3 / Audio-video DiT | Dual-anchor alignment + trajectory consistency + audio-visual binding | 大幅运镜、跨镜头及音画参考中的主体一致性 | [arXiv](https://arxiv.org/abs/2612.39190) |
 
 > 备注：年份按论文或项目公开时间粗略标注，详细信息以下方条目与原论文/仓库为准。
 
@@ -572,6 +579,36 @@ Awesome-ID-Customization
 
   ![WaveletLoRA 架构图](pic/waveletlora.png)
 
+* **Post-Hoc Domain-Specific Subject Refinement for Generated Commercial Imagery**
+
+  * 地址：https://arxiv.org/abs/2612.10368
+  * 论文日期：2026-12-07。
+  * 简介：以已有生成图和主体参考图为输入，在保留布局、姿态和背景的前提下纠正 logo、文字、材质及光照等主体细节；用领域化三元组监督训练 OminiControl / FLUX.1-dev 的 LoRA，无需新增专用模块或推理时掩码引导。
+  * 发布状态与边界（2026-12-26 核验）：本次未确认官方代码与权重入口；极端参考视角差仍会失败，部分评测使用人工筛选的伪目标，不宜据此推断绝对模型排名。
+  * 数据构造示意（[原论文 Figure 5：跨光照三元组](https://arxiv.org/html/2612.10368v1#S3.F5)）：
+
+  ![Post-Hoc Subject Refinement 数据构造示意](pic/posthoc-subject-refinement.png)
+
+* **Minimax H3 Restyle: Taming 33B Video Generation Models for Content-Preserving Style Transfer**
+
+  * 地址：https://github.com/witcherofresearch/minimax-h3-image-restyle ![](https://img.shields.io/github/stars/witcherofresearch/minimax-h3-image-restyle.svg)
+  * 论文（2026-12-13；v2 2026-12-16）：https://arxiv.org/abs/2612.20806
+  * 简介：将 33B H3 FL2VA 视频模型适配为图像生成器，以不同时间位置区分内容参考、风格参考和目标图，并用 Anti-CFG-Distillation 损失训练 LoRA；除内容保持风格迁移外，也支持多参考主体图像组合。
+  * 发布状态与边界（2026-12-26 核验）：官方仓库提供 LoRA [模型链接](https://huggingface.co/witcherderivia/minimax-h3-image-restyle)，安装说明与推理代码仍待发布；本次未验证权重下载，论文主要展示定性对比。
+  * 架构图（[原论文 Figure 1](https://arxiv.org/html/2612.20806v2#S1.F1)）：
+
+  ![Minimax H3 Restyle 架构图](pic/h3-restyle.png)
+
+* **PromptRoute: Routing Different Image Customization Tasks in a Unified Model via Simple Prompts**
+
+  * 地址：https://github.com/witcherofresearch/PromptRoute ![](https://img.shields.io/github/stars/witcherofresearch/PromptRoute.svg)
+  * 论文（2026-12-16；v2 2026-12-21）：https://arxiv.org/abs/2612.26844
+  * 简介：基于 Qwen-Image-Edit-2511，在约 70 万组训练三元组中用显式任务提示区分多参考主体生成与内容保持风格迁移；通过提示路由而非新增专用架构统一两种任务，推理结合分布匹配蒸馏。
+  * 发布状态与边界（2026-12-26 核验）：推理脚本和 pipeline 已公开，仓库提供 LoRA [模型链接](https://huggingface.co/witcherderivia/PromptRoute)；本次未验证权重下载。论文主要展示定性案例，不能据此认定主体保真度全面优于基座或商业模型。
+  * 任务示例（[官方仓库示例图，非架构图](https://github.com/witcherofresearch/PromptRoute/blob/main/promptroute.png)）：
+
+  ![PromptRoute 任务对比示例](pic/prompt-route.png)
+
 
 <a id="13-unet模型"></a>
 
@@ -801,6 +838,16 @@ Awesome-ID-Customization
 
   ![Identity Memory + Reranking 架构图](pic/identity-memory-reranking.png)
 
+* **MSO-Diff: Tuning-Free Controlled Multi-Subject and Multi-Object Personalization in Text-to-Image Diffusion Models**
+
+  * 地址：https://github.com/MRifqiFz/MSO-Diff ![](https://img.shields.io/github/stars/MRifqiFz/MSO-Diff.svg)
+  * 论文日期：2026-12-01；https://arxiv.org/abs/2612.01052
+  * 简介：在 SD 1.5 的推理注意力中，以空间硬掩码将参考主体特征路由到指定框，再将人物与配饰的文本 token 绑定至对应区域，缓解多主体身份混合及配饰错绑；无需额外训练，但需要用户提供布局框和 token 区域映射。
+  * 发布状态与边界（2026-12-26 核验）：官方仓库目前提供论文、项目页和示意图，推理与评测代码仍标为待发布；实验基于 40 个受控场景、每场景 5 个种子及 512×512 输出。
+  * 架构图（[官方仓库方法图](https://github.com/MRifqiFz/MSO-Diff/blob/main/docs/assets/figs/MSO-Diff-Architecture.png)）：
+
+  ![MSO-Diff 架构图](pic/mso-diff.png)
+
 
 #### 1.4 <a id="other-models"></a>自回归与其他架构
 
@@ -880,7 +927,7 @@ Awesome-ID-Customization
   * 地址：https://github.com/WISLab-GDUT/KeyID ![](https://img.shields.io/github/stars/WISLab-GDUT/KeyID.svg)
   * 论文（2026-08-17）：https://arxiv.org/abs/2608.16154
   * 简介：先生成符合动作与文本要求的视频草稿，再选择稀疏关键帧注入目标身份并进行运动插值；无需额外训练，支持多参考与复杂连续动作。
-  * 发布状态（2026-10-09 核验）：论文已公开；官方仓库当前仅有占位说明。
+  * 发布状态（2026-12-26 核验）：官方仓库已提供 Track1 / Track2 流程源码、配置和模型下载说明；运行依赖 LightX2V、FaceFusion、LTX-2 等外部项目及视觉/文本模型 API，尚未进行本地推理验证。
   * 架构图（[原论文 Figure 2](https://arxiv.org/html/2608.16154v1#S3.F2)）：
 
   ![KeyID 架构图](pic/keyid.png)
@@ -970,6 +1017,36 @@ Awesome-ID-Customization
   * 架构图（[原论文 Figure 2](https://arxiv.org/html/2611.26164v1#S2.F2)）：
 
   ![MultiBinder 架构图](pic/multibinder.png)
+
+* **MoTIF: Motion, Trajectory, and Identity Factorization for Multi-Subject Video Generation**
+
+  * 地址：https://motif-video.github.io/
+  * 论文（2026-12-06）：https://arxiv.org/abs/2612.10066
+  * 简介：为每个主体独立指定身份图、边界框轨迹及去除位置和视角的主体中心动作；以主体/动作索引和区域注意力绑定参考条件，支持多个动作片段、姿态关键帧与无动作约束区间的时间组合，通过视频 DiT 的 LoRA 训练实现。
+  * 发布状态与边界（2026-12-26 核验）：论文与项目演示已公开，本次未确认官方代码和权重入口；论文未明确披露所用预训练视频基座型号，因此全景表仅标注 Video DiT。
+  * 模型示意（[官方项目页 Method](https://motif-video.github.io/#method)，对应[原论文 Figure S1(b)](https://arxiv.org/html/2612.10066v1#A1.F1)）：
+
+  ![MoTIF 模型示意](pic/motif-modeling.png)
+
+* **MotionID: Motion-Aware Identity Anchoring for Identity-Preserving Video Generation**
+
+  * 地址：https://arxiv.org/abs/2612.12409
+  * 论文日期：2026-12-08。
+  * 简介：先生成运动连贯的视频草稿，再依据光流表征的运动结构分配身份锚点，经局部候选身份筛选后用关键帧插值重建视频；实现采用 Wan2.2 草稿生成、显式人脸身份精修与 LTX-2.3 重建，无需额外训练。
+  * 发布状态与边界（2026-12-26 核验）：本次未确认官方代码与权重入口；论文结果基于 OpenS2V-Eval Human-Domain，锚点规划并非简单地对运动幅度大的片段增加关键帧。
+  * 架构图（[原论文 Figure 2](https://arxiv.org/html/2612.12409v1#S3.F2)）：
+
+  ![MotionID 架构图](pic/motionid.png)
+
+* **CineRef: Cinematic Reference-Guided Video Generation**
+
+  * 地址：https://arxiv.org/abs/2612.39190
+  * 论文日期：2026-12-23；v2 2026-12-24。
+  * 简介：基于 LTX-2.3，以人脸身份与自然内容双锚点建立参考对应，再通过身份轨迹一致性和音画参考绑定，应对大幅运镜、视角变化及多镜头切换；仅使用人物中心训练数据，同时展示向非人物参考的泛化。
+  * 发布状态与边界（2026-12-26 核验）：本次未确认官方代码与权重入口；论文除 OpenS2V 外另用自建 CineSet 测评，人物身份保持、说话人相似度、音画同步和美学指标应分别比较，不能将身份收益等同于所有维度领先。
+  * 架构图（[原论文 Figure 2](https://arxiv.org/html/2612.39190v2#S1.F2)）：
+
+  ![CineRef 架构图](pic/cineref.png)
 
 
 ###  2. <a name='评测'></a>测评
@@ -1064,6 +1141,27 @@ Awesome-ID-Customization
   * 论文（2026-11-28）：https://arxiv.org/abs/2611.38456
   * 简介：以新视角控制与退化视频恢复两种锚定任务，要求模型根据参考主体推断未直接展示的目标内容；比较普通参考与目标真值参考带来的收益，区分主体泛化能力和参考外观复制能力，仅需调整 flow-matching 视频模型的采样流程，无需重训练。
   * 发布状态（2026-12-01 核验）：Phantom/VACE 推理与评测代码已公开，并提供数据链接及重建说明；公开退化恢复集为 DR91，因 9 条源视频失效，与论文使用的 100 条视频不同。
+
+* **ANIMACT: What Breaks When Characters Meet? A Capability Taxonomy for Multi-Reference Animated Video Generation**
+
+  * 地址：https://arxiv.org/abs/2612.13992
+  * 论文日期：2026-12-08。
+  * 简介：以 317 个经人工核验的故事、64 个角色和 13 件道具评估多参考动画视频，覆盖 14 项总体标准与 8 类针对性能力探针，联合检查身份、角色分工、交互及时间/空间稳定性。
+  * 测评边界：论文比较 6 个系统的 1,902 条视频，每个故事—模型组合仅生成一次，主要面向约 10 秒动画片段；VLM 评委更适合判断总体模型趋势，尚不能替代逐案例的人类细粒度判断。本次未确认独立数据下载入口。
+
+* **CompJudge / CompILIAS: Fine-Grained Comparative Evaluation using Multimodal LLM for Subject-Driven Generation**
+
+  * 地址：https://arxiv.org/abs/2612.23734
+  * 论文日期：2026-12-15。
+  * 简介：在绝对打分难以区分细微身份错误时，对同分结果进行成对比较，并用 Bradley–Terry 模型校正分数；CompILIAS 提供 1,114 组参考图、身份保持图与身份退化图三元组，使用人工核验的二元标签检查评委能否识别主体细节错误。
+  * 测评边界：受控合成退化不等同于自然生成错误的真实分布，成对比较也增加推理成本；论文另以 DreamBench++ 检验真实生成结果。本次未确认官方代码与数据下载入口。
+
+* **FaceRoute: Reweighting Reference Access for Multi-Person Identity Preservation**
+
+  * 地址：https://arxiv.org/abs/2612.30379
+  * 论文日期：2026-12-18。
+  * 简介：通过免训练的参考注意力增强研究多人身份保持，分别比较输入参考相似度、同人未见照片相似度和复制粘贴偏好，区分“像输入照片”与“保持同一身份”；评测覆盖 Qwen-Image-Edit-2511 和 FLUX.2-klein-base-9B。
+  * 关键发现：增强参考访问可提升平均身份相似度，但复制倾向也上升、美学略有下降；在匹配参考增强幅度后，论文未观察到路由相对强度基线的可靠额外收益。多人评测应逐身份检查收益与代价，不能只比较整体均值。
 
 
 ###  3. <a name='数据集'></a>数据集
